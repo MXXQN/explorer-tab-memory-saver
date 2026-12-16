@@ -49,10 +49,12 @@ int wmain(int argc, wchar_t** argv) {
         assert(saveSession(file.c_str(),saved,1));
         Session replay(file,true,L"Software\\Test-ExplorerTabMemory-EmptyKey");
         for(DWORD n=0; n<50; ++n) {
+            assert(replay.settling());
             Sim::open(n%2 ? home : pc);
             Sim::reject=serial;
             replay.tick(nullptr,{Sim::frame});
             assert(!replay.preservePending && replay.snapshot==saved && replay.activeIndex==(n+1)%4);
+            assert(!replay.settling());
             Sim::choose(Sim::frame,(n+2)%4);
             replay.tick(nullptr,{Sim::frame});
             replay.tick(nullptr,{});
@@ -81,5 +83,53 @@ int wmain(int argc, wchar_t** argv) {
         assert(replay.snapshot.size()==5 && replay.activeIndex==4);
     }
     puts("100 simulated close and reopen cycles using the actual restore loop, background and fallback, mid-restore cancellation, links and duplicates passed");
+    const Locations all{L"C:\\One",L"C:\\Two",L"C:\\Three",L"C:\\Four"};
+    for (bool serial : {false,true}) {
+        for (unsigned mask=1; mask<16; ++mask) {
+            for (DWORD target=0; target<4; ++target) {
+                assert(saveSession(file.c_str(),all,target));
+                Session replay(file,true,L"Software\\Test-ExplorerTabMemory-EmptyKey");
+                Sim::open(home);
+                Sim::reject=serial;
+                Locations reachable;
+                for (DWORD i=0; i<4; ++i) {
+                    if (mask & (1u<<i)) Sim::missing.push_back(all[i]);
+                    else reachable.push_back(all[i]);
+                }
+                replay.tick(nullptr,{Sim::frame});
+                assert(replay.preservePending);
+                if (reachable.empty()) reachable.push_back(home);
+                assert(Sim::views.size()==reachable.size());
+                auto wanted = (mask & (1u<<target)) ? reachable.front() : all[target];
+                for(size_t i=0;i<reachable.size();++i) {
+                    assert(Sim::views[i].path==reachable[i]);
+                    if (Sim::views[i].handle==Sim::selected) assert(reachable[i]==wanted);
+                }
+                replay.settleUntil=0;
+                replay.tick(nullptr,{Sim::frame});
+                assert(!replay.settling());
+                replay.tick(nullptr,{});
+                assert(loadSession(file.c_str(),selected)==all && selected==target);
+                Sim::open(home);
+                replay.tick(nullptr,{Sim::frame});
+                assert(replay.snapshot==all && replay.activeIndex==target);
+            }
+        }
+    }
+    for(bool userChange:{false,true}) {
+        assert(saveSession(file.c_str(),all,2));
+        Session replay(file,true,L"Software\\Test-ExplorerTabMemory-EmptyKey");
+        Sim::open(all[2]);
+        Sim::inPlace=true;
+        if(userChange) Sim::userDestination=L"C:\\Other";
+        replay.tick(nullptr,{Sim::frame});
+        if(userChange) {
+            assert(replay.preservePending && Sim::views.size()==1);
+            assert(Sim::views[0].path==Sim::userDestination);
+        } else {
+            assert(!replay.preservePending && replay.activeIndex==2 && replay.snapshot==all);
+        }
+    }
+    puts("120 missing-folder and reconnection cases, in-place navigation and user takeover passed");
     return 0;
 }

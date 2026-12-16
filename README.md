@@ -6,6 +6,8 @@ This is the session-only mod. It does not group separate windows, add buttons or
 
 ## Install
 
+Saver restores tabs in one window with Windhawk alone. [Explorer Tabs Session Saver](https://windhawk.net/mods/explorer-tabs-session-saver) and [Explorer Tabs Session Saver Revamped](https://windhawk.net/mods/explorer-tabs-session-saver-revamped) need a separate utility to group the restored folders in one window.
+
 Install [Explorer Tab Memory Saver](https://windhawk.net/mods/explorer-tab-memory) in Windhawk on Windows 11 with native tabs. Enable only one tab restoration mod at a time.
 
 ## What's new in 1.0.0

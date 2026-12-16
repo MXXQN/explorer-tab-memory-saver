@@ -5,6 +5,9 @@ static std::vector<Tab> views;
 static HWND selected;
 static bool reject;
 static bool interrupt;
+static bool inPlace;
+static Locations missing;
+static std::wstring userDestination;
 static int failAfter;
 static HWND frame = reinterpret_cast<HWND>(11000);
 static HWND handle(size_t n) { return reinterpret_cast<HWND>(100+n); }
@@ -13,6 +16,9 @@ static void open(const std::wstring& path) {
     selected = handle(0);
     reject = false;
     interrupt = false;
+    inPlace = false;
+    missing.clear();
+    userDestination.clear();
     failAfter = 0;
 }
 static bool ready(HWND h) { return h == frame; }
@@ -27,13 +33,21 @@ static std::wstring path(const Tab& t) {
     return {};
 }
 struct Folder {std::wstring path; explicit operator bool()const {return !path.empty();} const Folder* get()const{return this;}};
-static Folder resolve(const std::wstring& p,bool) {return {p};}
+static Folder resolve(const std::wstring& p) {
+    if (std::find(missing.begin(),missing.end(),p)!=missing.end()) return {};
+    return {p};
+}
 static bool visit(Tab& t,const std::wstring& target,const Folder*) {
     for (auto& item:views) if(item.handle==t.handle) {t.path=item.path=target; return true;}
     return false;
 }
-static HWND add(HWND, const Tab&, const Folder* id, const std::vector<HWND>&,bool* rejected) {
+static HWND add(HWND, const Tab& anchor, const Folder* id, const std::vector<HWND>&,bool* rejected) {
     if(reject) {*rejected=true;return nullptr;}
+    if(inPlace) {
+        for(auto& view : views) if(view.handle==anchor.handle)
+            view.path=userDestination.empty() ? id->path : userDestination;
+        return nullptr;
+    }
     if(failAfter && views.size()==static_cast<size_t>(failAfter)) return nullptr;
     HWND h=handle(views.size());
     views.push_back({{},{},id->path,h});
