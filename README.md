@@ -1,22 +1,23 @@
 # Explorer Tab Memory Saver
 
-A Windhawk mod that remembers the tabs in the last File Explorer window you close. Reopen Explorer to **Home** or **This PC** to return to the folder you were using. Open a specific folder and it stays selected while the saved folders reopen as tabs in the same window.
+Close the last File Explorer window with your tabs open. Reopen Explorer to **Home** or **This PC** and the folder you were using appears first. The other tabs reopen in the same window. If you open a specific folder, it stays selected.
 
-By [Maxxwell Quinn](https://github.com/MXXQN). Tested on Windows 11 x64, build 26300.9974, with native File Explorer tabs.
+This is the session-only mod. It does not group separate windows, add buttons or change keyboard shortcuts. If you use [Explorer Tab Manager](https://github.com/MXXQN/explorer-tab-manager), leave Saver disabled.
 
-The similarly named [Explorer Tabs Session Saver](https://windhawk.net/mods/explorer-tabs-session-saver) opens saved folders through the Windows shell and recommends a companion utility to group them into tabs. Explorer Tab Memory Saver creates native tabs directly in the window you open and restores the selected folder. It works with Windhawk alone.
+## Install
 
-## Install manually
+Install [Explorer Tab Memory Saver](https://windhawk.net/mods/explorer-tab-memory) in Windhawk on Windows 11 with native tabs. Enable only one tab restoration mod at a time.
 
-1. Open the [mod source](explorer-tab-memory.wh.cpp) and copy the entire file.
-2. In Windhawk, open **Home** and select **Create a New Mod**. If you already use a local copy of Explorer Tab Memory, open that mod in the editor to update it.
-3. Replace the editor contents with the copied source, then select **Compile Mod**.
-4. Check that **Explorer Tab Memory Saver** is enabled. To try it, open two folders in separate tabs, close the last Explorer window, and reopen Explorer.
+## What's new in 1.0.0
 
-## What gets saved
+* The active folder opens before the remaining tabs. Supported builds use background tabs to avoid switching through every folder.
+* Opening a saved folder selects its existing position. Duplicate tabs are preserved.
+* Closing during a partial restore keeps the last complete session. The mod reuses the encrypted session format from 0.3.0.
 
-The mod saves the folder paths and active tab for the last window you close. Duplicate tabs are preserved. Windows supplies the tab order, which can differ from an order you set by dragging tabs.
+Windows supplies the initial order, which may differ after dragging tabs. Each Windows account has separate encrypted storage. The optional Windows account SID setting limits which account runs the mod.
 
-Each Windows user has a separate session in `HKEY_CURRENT_USER\Software\ExplorerTabMemory`. Leave the **Windows account SID** setting empty to enable the mod for all users, or enter a user’s SID to restrict it to that account.
+## Tests
 
-[Source repository](https://github.com/MXXQN/explorer-tab-memory-saver) · [MIT license](LICENSE)
+Run `tests/session-tests.ps1 -Compiler "path\to\Windhawk\Compiler\bin\clang++.exe"` in PowerShell 7 on Windows. The tests use temporary folders and synthetic paths.
+
+[Maxxwell Quinn](https://github.com/MXXQN) · [MIT license](LICENSE)
