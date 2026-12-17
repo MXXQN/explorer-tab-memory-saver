@@ -2,17 +2,18 @@
 
 Close the last File Explorer window with your tabs open. Reopen Explorer to **Home** or **This PC** and the folder you were using appears first. The other tabs reopen in the same window. If you open a specific folder, it stays selected.
 
-This is the session-only mod. It does not group separate windows, add buttons or change keyboard shortcuts. If you use [Explorer Tab Manager](https://github.com/MXXQN/explorer-tab-manager), leave Saver disabled.
+Saver needs only Windhawk. It keeps your existing shortcuts and adds no buttons to Explorer.
+
+Want to pin tabs, search open folders or organize projects into workspaces? [Explorer Tab Manager](https://github.com/MXXQN/explorer-tab-manager) includes session restore and all three features. Disable Saver before enabling Tab Manager.
 
 ## Install
-
-Saver restores tabs in one window with Windhawk alone. [Explorer Tabs Session Saver](https://windhawk.net/mods/explorer-tabs-session-saver) and [Explorer Tabs Session Saver Revamped](https://windhawk.net/mods/explorer-tabs-session-saver-revamped) need a separate utility to group the restored folders in one window.
 
 Install [Explorer Tab Memory Saver](https://windhawk.net/mods/explorer-tab-memory) in Windhawk on Windows 11 with native tabs. Enable only one tab restoration mod at a time.
 
 ## What's new in 1.0.0
 
-* The active folder opens before the remaining tabs. Supported builds use background tabs to avoid switching through every folder.
+* The initial wait on Home and This PC dropped from 360 ms to 45 ms. Your active folder appears first.
+* On supported Windows 11 builds, the remaining tabs load in the background without flashing each folder on screen.
 * Opening a saved folder selects its existing position. Duplicate tabs are preserved.
 * Closing during a partial restore keeps the last complete session. The mod reuses the encrypted session format from 0.3.0.
 
