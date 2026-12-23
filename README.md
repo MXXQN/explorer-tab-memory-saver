@@ -2,13 +2,11 @@
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mxxqn)
 
-Close the last File Explorer window with your tabs open. Reopen Explorer to **Home** or **This PC** and the folder you were using appears first. The other tabs reopen in the same window. If you open a specific folder, it stays selected.
+Ever closed File Explorer and immediately wished you had those tabs back? Open **Home** or **This PC** and Saver brings them back in one window, starting with the folder you were using. If you open a folder directly, that folder stays selected.
 
-Saver needs only Windhawk. It keeps your existing shortcuts and adds no buttons to Explorer.
+There are no new buttons or shortcuts to learn. Just enable the mod in Windhawk.
 
-Want to pin tabs, search open folders or organize projects into workspaces? [Explorer Tab Manager](https://github.com/MXXQN/explorer-tab-manager) includes session restore and all three features. Disable Saver before enabling Tab Manager.
-
-[Watch the Explorer Tab Manager demo](https://github.com/MXXQN/explorer-tab-manager#demo) to see workspaces and custom shortcuts. These features are exclusive to Manager.
+If you also want pinned tabs, search and separate workspaces, [see Explorer Tab Manager in action](https://github.com/MXXQN/explorer-tab-manager#readme). Disable Saver before switching to Manager.
 
 ## Install
 
