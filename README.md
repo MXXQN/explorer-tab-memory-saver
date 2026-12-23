@@ -1,6 +1,6 @@
 # Explorer Tab Memory Saver
 
-[♡ Sponsor on Ko-fi](https://ko-fi.com/mxxqn)
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mxxqn)
 
 Close the last File Explorer window with your tabs open. Reopen Explorer to **Home** or **This PC** and the folder you were using appears first. The other tabs reopen in the same window. If you open a specific folder, it stays selected.
 
