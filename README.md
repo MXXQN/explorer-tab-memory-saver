@@ -1,10 +1,14 @@
 # Explorer Tab Memory Saver
 
+[♡ Sponsor on Ko-fi](https://ko-fi.com/mxxqn)
+
 Close the last File Explorer window with your tabs open. Reopen Explorer to **Home** or **This PC** and the folder you were using appears first. The other tabs reopen in the same window. If you open a specific folder, it stays selected.
 
 Saver needs only Windhawk. It keeps your existing shortcuts and adds no buttons to Explorer.
 
 Want to pin tabs, search open folders or organize projects into workspaces? [Explorer Tab Manager](https://github.com/MXXQN/explorer-tab-manager) includes session restore and all three features. Disable Saver before enabling Tab Manager.
+
+[Watch the Explorer Tab Manager demo](https://github.com/MXXQN/explorer-tab-manager#demo) to see workspaces and custom shortcuts. These features are exclusive to Manager.
 
 ## Install
 
